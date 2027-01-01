@@ -4,6 +4,9 @@ import { useCookies } from "react-cookie";
 import Dashboard from "./Dashboard";
 import TopBar from "./TopBar";
 
+const REACT_APP_API_URL = process.env.REACT_APP_API_URL || "http://localhost:8080";
+const FRONTEND_URL = process.env.REACT_APP_FRONTEND_URL || "http://localhost:3000";
+
 const Home = () => {
   const [cookies, removeCookie] = useCookies(["token"]);
   const [username, setUsername] = useState("");
@@ -11,7 +14,7 @@ const Home = () => {
 
   const redirectToLogin = () => {
     removeCookie("token", { path: "/" });
-    window.location.href = "http://localhost:3000/login";
+    window.location.href = `${FRONTEND_URL}/login`;
   };
 
   useEffect(() => {
@@ -25,7 +28,7 @@ const Home = () => {
 
       try {
         const { data } = await axios.post(
-          "http://localhost:8080/",
+          `${REACT_APP_API_URL}/verify`,
           {},
           { withCredentials: true }
         );

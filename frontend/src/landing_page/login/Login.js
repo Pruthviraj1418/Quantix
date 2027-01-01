@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast, cssTransition } from "react-toastify";
 
+const REACT_APP_API_URL = process.env.REACT_APP_API_URL || "http://localhost:8080";
+const DASHBOARD_URL = process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3001";
+
 const Login = () => {
   const [inputValue, setInputValue] = useState({
     email: "",
@@ -24,7 +27,7 @@ const Login = () => {
     e.preventDefault();
     try {
       const { data } = await axios.post(
-        "http://localhost:8080/login",
+        `${REACT_APP_API_URL}/login`,
         { ...inputValue },
         { withCredentials: true },
       );
@@ -32,7 +35,7 @@ const Login = () => {
       if (success) {
         handleSuccess(message);
         setTimeout(() => {
-          window.location.href = "http://localhost:3001";
+          window.location.href = `${DASHBOARD_URL}`;
         }, 1000);
       } else {
         handleError(message);
