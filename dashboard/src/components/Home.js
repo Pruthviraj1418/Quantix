@@ -5,7 +5,7 @@ import Dashboard from "./Dashboard";
 import TopBar from "./TopBar";
 
 const REACT_APP_API_URL = process.env.REACT_APP_API_URL || "http://localhost:8080";
-const FRONTEND_URL = process.env.REACT_APP_FRONTEND_URL || "http://localhost:3000";
+const REACT_APP_FRONTEND_URL = process.env.REACT_APP_FRONTEND_URL || "http://localhost:3000";
 
 const Home = () => {
   const [cookies, removeCookie] = useCookies(["token"]);
@@ -14,7 +14,7 @@ const Home = () => {
 
   const redirectToLogin = () => {
     removeCookie("token", { path: "/" });
-    window.location.href = `${FRONTEND_URL}/login`;
+    window.location.href = `${REACT_APP_FRONTEND_URL}/login`;
   };
 
   useEffect(() => {
