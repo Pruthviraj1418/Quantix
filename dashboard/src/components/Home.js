@@ -18,41 +18,36 @@ const Home = () => {
   };
 
   useEffect(() => {
-    let active = true;
+  let active = true;
 
-    const verifyCookie = async () => {
-      if (!cookies.token) {
+  const verifyCookie = async () => {
+    try {
+      const { data } = await axios.post(
+        `${REACT_APP_API_URL}/verify`,
+        {},
+        { withCredentials: true }
+      );
+
+      if (!active) return;
+
+      if (data?.status) {
+        setUsername(data.user || "");
+        setAuthorized(true);
+      } else {
         redirectToLogin();
-        return;
       }
+    } catch (err) {
+      console.error("Auth verification failed:", err);
+      if (active) redirectToLogin();
+    }
+  };
 
-      try {
-        const { data } = await axios.post(
-          `${REACT_APP_API_URL}/verify`,
-          {},
-          { withCredentials: true }
-        );
+  verifyCookie();
 
-        if (!active) return;
-
-        if (data?.status) {
-          setUsername(data.user || "");
-          setAuthorized(true);
-        } else {
-          redirectToLogin();
-        }
-      } catch (err) {
-        console.error("Auth verification failed:", err);
-        if (active) redirectToLogin();
-      }
-    };
-
-    verifyCookie();
-
-    return () => {
-      active = false;
-    };
-  }, [cookies.token]);
+  return () => {
+    active = false;
+  };
+}, []);
 
   if (!authorized) {
     return null;

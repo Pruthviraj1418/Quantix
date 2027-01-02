@@ -14,8 +14,10 @@ module.exports.Signup = async (req, res) => {
     const token = createSecretToken(user._id);
 
     res.cookie("token", token, {
-      withCredentials: true,
-      httpOnly: false,
+      httpOnly: true,
+      sameSite: "none",
+      secure: true,
+      path: "/",
     });
 
     return res
