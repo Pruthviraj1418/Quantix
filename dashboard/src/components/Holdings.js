@@ -3,11 +3,14 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { VerticalGraph } from "./VerticalGraph";
 
+const REACT_APP_API_URL =
+  process.env.REACT_APP_API_URL || "http://localhost:8080";
+
 const Holdings = () => {
   const [allHoldings, setallHoldings] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:8080/allHoldings").then((res) => {
+    axios.get(`${REACT_APP_API_URL}/allHoldings`).then((res) => {
       console.log(res.data);
       setallHoldings(res.data);
     });

@@ -2,12 +2,15 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 
+const REACT_APP_API_URL =
+  process.env.REACT_APP_API_URL || "http://localhost:8080";
+
 const Orders = () => {
   const [allOrders, setAllOrders] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:8080/allOrders").then((res) => {
-      setAllOrders(res.data);
+    axios.get(`${REACT_APP_API_URL}/allorders`).then((res) => {
+      setAllorders(res.data);
     });
   }, []);
 
