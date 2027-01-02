@@ -23,7 +23,7 @@ const Home = () => {
   const verifyCookie = async () => {
     try {
       const { data } = await axios.post(
-        `${REACT_APP_API_URL}/verify`,
+        `${REACT_APP_API_URL}/`,
         {},
         { withCredentials: true }
       );
