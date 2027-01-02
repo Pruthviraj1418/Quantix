@@ -10,7 +10,7 @@ const Orders = () => {
 
   useEffect(() => {
     axios.get(`${REACT_APP_API_URL}/allorders`).then((res) => {
-      setAllorders(res.data);
+      setAllOrders(res.data);
     });
   }, []);
 
