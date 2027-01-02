@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast, cssTransition } from "react-toastify";
 
-const REACT_APP_API_URL = process.env.REACT_APP_API_URL || "http://localhost:8080";
-const REACT_APP_DASHBOARD_URL = process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3001";
+const REACT_APP_API_URL =
+  process.env.REACT_APP_API_URL || "http://localhost:8080";
+const REACT_APP_DASHBOARD_URL =
+  process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3001";
 
 const Login = () => {
   const [inputValue, setInputValue] = useState({
@@ -35,7 +37,7 @@ const Login = () => {
       if (success) {
         handleSuccess(message);
         setTimeout(() => {
-          window.location.href = `${REACT_APP_DASHBOARD_URL}`;
+          window.location.href = `${REACT_APP_DASHBOARD_URL}/#token=${encodeURIComponent(data.token)}`;
         }, 1000);
       } else {
         handleError(message);
@@ -91,7 +93,12 @@ const Login = () => {
           Don&apos;t have an account? <Link to="/signup">Signup</Link>
         </span>
       </form>
-      <ToastContainer transition={NoAnimation} hideProgressBar={true} position="top-center" pauseOnHover={false} />
+      <ToastContainer
+        transition={NoAnimation}
+        hideProgressBar={true}
+        position="top-center"
+        pauseOnHover={false}
+      />
     </div>
   );
 };

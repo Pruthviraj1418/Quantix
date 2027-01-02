@@ -22,7 +22,7 @@ module.exports.Signup = async (req, res) => {
 
     return res
       .status(201)
-      .json({ message: "User signed in successfully", success: true, user });
+      .json({ message: "User signed in successfully", success: true, token });
   } catch (error) {
     console.error(error);
     return res.status(500).json({ message: "Server error", success: false });
@@ -54,7 +54,7 @@ module.exports.Login = async (req, res) => {
 
     return res
       .status(201)
-      .json({ message: "User logged in successfully", success: true });
+      .json({ message: "User logged in successfully", success: true, token });
   } catch (error) {
     console.error(error);
     return res.status(500).json({ message: "Server error", success: false });
